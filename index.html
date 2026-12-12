@@ -4,78 +4,172 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Hora do Emerson</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
-    <h1 class="main-title" id="inspirational-quote"></h1>
-
-    <div class="clock">
-        <div class="hand hour" data-hour-hand></div>
-        <div class="hand minute" data-minute-hand></div>
-        <div class="hand second" data-second-hand></div>
-        <div class="center-dot"></div>
-
-        <div class="number number1"><div>1</div></div>
-        <div class="number number2"><div>2</div></div>
-        <div class="number number3"><div>3</div></div>
-        <div class="number number4"><div>4</div></div>
-        <div class="number number5"><div>5</div></div>
-        <div class="number number6"><div>6</div></div>
-        <div class="number number7"><div>7</div></div>
-        <div class="number number8"><div>8</div></div>
-        <div class="number number9"><div>9</div></div>
-        <div class="number number10"><div>10</div></div>
-        <div class="number number11"><div>11</div></div>
-        <div class="number number12"><div>12</div></div>
-    </div>
-
-    <div class="digital-clock" id="digital-clock"></div>
-
-    <!-- Aviso que aparece quando um alarme toca -->
-    <div class="alarm-ringing" id="alarm-ringing" hidden>
-        <div class="alarm-ringing-text">
-            ⏰ <span id="alarm-ringing-label">Alarme!</span>
+    <header class="topbar">
+        <div class="brand">
+            <img src="img/icon.svg" alt="" width="32" height="32">
+            <span>A Hora do Emerson</span>
         </div>
-        <div class="alarm-ringing-actions">
-            <button type="button" id="alarm-snooze">Soneca 5 min</button>
-            <button type="button" id="alarm-stop" class="danger">Parar</button>
-        </div>
-    </div>
+        <div class="today" id="today"></div>
+    </header>
 
-    <section class="tools">
-        <div class="tabs" role="tablist">
-            <button type="button" class="tab active" data-tab="alarm" role="tab">⏰ Alarme</button>
-            <button type="button" class="tab" data-tab="stopwatch" role="tab">⏱️ Cronômetro</button>
-        </div>
+    <p class="quote" id="inspirational-quote"></p>
 
-        <!-- Alarme / Lembrete -->
-        <div class="panel" id="panel-alarm">
-            <form id="alarm-form" class="alarm-form">
-                <div class="time-picker">
-                    <select id="alarm-hour" aria-label="Hora (0 a 23)"></select>
-                    <span>:</span>
-                    <select id="alarm-minute" aria-label="Minuto"></select>
-                </div>
-                <input type="text" id="alarm-label" placeholder="Lembrete (ex.: tomar remédio)" maxlength="60" aria-label="Lembrete">
-                <button type="submit">Adicionar</button>
-            </form>
-            <ul class="alarm-list" id="alarm-list"></ul>
-            <p class="hint" id="alarm-empty">Nenhum alarme. Deixe esta aba aberta para ele tocar.</p>
-        </div>
+    <main class="layout">
 
-        <!-- Cronômetro -->
-        <div class="panel" id="panel-stopwatch" hidden>
-            <div class="stopwatch-display" id="stopwatch-display">00:00:00.0</div>
-            <div class="stopwatch-buttons">
-                <button type="button" id="sw-start">Iniciar</button>
-                <button type="button" id="sw-lap" disabled>Volta</button>
-                <button type="button" id="sw-reset" class="danger" disabled>Zerar</button>
+        <!-- ===== Relógio ===== -->
+        <section class="card clock-card">
+            <div class="clock">
+                <div class="hand hour" data-hour-hand></div>
+                <div class="hand minute" data-minute-hand></div>
+                <div class="hand second" data-second-hand></div>
+                <div class="center-dot"></div>
+                <div class="number" style="--i:1"><div>1</div></div>
+                <div class="number" style="--i:2"><div>2</div></div>
+                <div class="number" style="--i:3"><div>3</div></div>
+                <div class="number" style="--i:4"><div>4</div></div>
+                <div class="number" style="--i:5"><div>5</div></div>
+                <div class="number" style="--i:6"><div>6</div></div>
+                <div class="number" style="--i:7"><div>7</div></div>
+                <div class="number" style="--i:8"><div>8</div></div>
+                <div class="number" style="--i:9"><div>9</div></div>
+                <div class="number" style="--i:10"><div>10</div></div>
+                <div class="number" style="--i:11"><div>11</div></div>
+                <div class="number" style="--i:12"><div>12</div></div>
             </div>
-            <ol class="lap-list" id="lap-list"></ol>
-        </div>
-    </section>
 
-    <script src="script.js?v=3"></script>
+            <div class="digital-clock" id="digital-clock"></div>
+
+            <!-- Aviso que aparece quando um alarme toca -->
+            <div class="alarm-ringing" id="alarm-ringing" hidden>
+                <div class="alarm-ringing-text">⏰ <span id="alarm-ringing-label">Alarme!</span></div>
+                <div class="alarm-ringing-actions">
+                    <button type="button" id="alarm-snooze">Soneca 5 min</button>
+                    <button type="button" id="alarm-stop" class="dark">Parar</button>
+                </div>
+            </div>
+
+            <!-- Música (Spotify) -->
+            <div class="music">
+                <h3>🎵 Minha música</h3>
+                <div class="spotify-frame" id="spotify-frame" hidden></div>
+                <form class="spotify-form" id="spotify-form">
+                    <input type="url" id="spotify-url" placeholder="Cole o link de uma playlist do Spotify" aria-label="Link do Spotify">
+                    <button type="submit">Salvar</button>
+                </form>
+                <p class="hint" id="spotify-hint">No Spotify: na playlist, clique em <b>⋯ → Compartilhar → Copiar link</b> e cole aqui.</p>
+                <button type="button" class="link-btn" id="spotify-change" hidden>Trocar playlist</button>
+            </div>
+        </section>
+
+        <!-- ===== Ferramentas ===== -->
+        <section class="card tools-card">
+            <div class="tabs" role="tablist">
+                <button type="button" class="tab" data-tab="pomodoro" role="tab">🍅 Pausas</button>
+                <button type="button" class="tab" data-tab="alarm" role="tab">⏰ Alarmes</button>
+                <button type="button" class="tab" data-tab="stopwatch" role="tab">⏱️ Cronômetro</button>
+            </div>
+
+            <!-- Pomodoro -->
+            <div class="panel" id="panel-pomodoro">
+                <div class="pomo" id="pomo" data-phase="focus">
+                    <div class="pomo-phase" id="pomo-phase">Foco</div>
+                    <div class="pomo-ring">
+                        <svg viewBox="0 0 120 120" aria-hidden="true">
+                            <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+                            <circle class="ring-fg" id="pomo-ring" cx="60" cy="60" r="54"></circle>
+                        </svg>
+                        <div class="pomo-time" id="pomo-time">25:00</div>
+                    </div>
+                    <div class="pomo-cycle" id="pomo-cycle">Ciclo 1 de 4</div>
+                    <div class="buttons">
+                        <button type="button" id="pomo-start" class="big">Iniciar</button>
+                        <button type="button" id="pomo-skip" class="light">Pular</button>
+                        <button type="button" id="pomo-reset" class="light">Zerar</button>
+                    </div>
+                    <p class="hint center" id="pomo-hint">Trabalhe concentrado. Na pausa aparecem os alongamentos. 💪</p>
+                </div>
+
+                <!-- Alongamentos (aparecem na pausa) -->
+                <div class="stretch" id="stretch" hidden>
+                    <h3>🧘 Hora de alongar</h3>
+                    <div class="stretch-card">
+                        <div class="stretch-figure" id="stretch-figure"></div>
+                        <div class="stretch-info">
+                            <strong id="stretch-name"></strong>
+                            <span class="stretch-time" id="stretch-time"></span>
+                            <p id="stretch-steps"></p>
+                        </div>
+                    </div>
+                    <div class="stretch-nav">
+                        <button type="button" class="light" id="stretch-prev">◀ Anterior</button>
+                        <span id="stretch-count"></span>
+                        <button type="button" class="light" id="stretch-next">Próximo ▶</button>
+                    </div>
+                </div>
+                <button type="button" class="link-btn" id="stretch-toggle">Ver alongamentos agora</button>
+
+                <!-- Ajustes -->
+                <details class="settings">
+                    <summary>⚙️ Ajustar tempos</summary>
+                    <div class="presets">
+                        <button type="button" class="light" data-preset="25,5,15,4">25 / 5</button>
+                        <button type="button" class="light" data-preset="15,5,15,4">15 / 5</button>
+                        <button type="button" class="light" data-preset="50,10,20,3">50 / 10</button>
+                    </div>
+                    <div class="settings-grid">
+                        <label>Foco (min)<input type="number" id="set-focus" min="1" max="180"></label>
+                        <label>Pausa curta (min)<input type="number" id="set-short" min="1" max="60"></label>
+                        <label>Pausa longa (min)<input type="number" id="set-long" min="1" max="60"></label>
+                        <label>Ciclos até a pausa longa<input type="number" id="set-cycles" min="1" max="12"></label>
+                    </div>
+                    <label class="check"><input type="checkbox" id="set-auto"> Começar a próxima etapa sozinho</label>
+                    <button type="button" class="light" id="notify-btn">🔔 Avisar também na área de trabalho</button>
+                </details>
+            </div>
+
+            <!-- Alarme / Lembrete -->
+            <div class="panel" id="panel-alarm" hidden>
+                <form id="alarm-form" class="alarm-form">
+                    <div class="time-picker">
+                        <select id="alarm-hour" aria-label="Hora (0 a 23)"></select>
+                        <span>:</span>
+                        <select id="alarm-minute" aria-label="Minuto"></select>
+                    </div>
+                    <input type="text" id="alarm-label" placeholder="Lembrete (ex.: tomar remédio)" maxlength="60" aria-label="Lembrete">
+                    <button type="submit">Adicionar</button>
+                </form>
+                <ul class="alarm-list" id="alarm-list"></ul>
+                <p class="hint" id="alarm-empty">Nenhum alarme. Deixe esta aba aberta para ele tocar.</p>
+            </div>
+
+            <!-- Cronômetro -->
+            <div class="panel" id="panel-stopwatch" hidden>
+                <div class="stopwatch-display" id="stopwatch-display">00:00:00.0</div>
+                <div class="buttons">
+                    <button type="button" id="sw-start" class="big">Iniciar</button>
+                    <button type="button" id="sw-lap" class="light" disabled>Volta</button>
+                    <button type="button" id="sw-reset" class="light" disabled>Zerar</button>
+                </div>
+                <ol class="lap-list" id="lap-list"></ol>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">Deixe esta aba aberta para os avisos tocarem · clique uma vez na página para liberar o som</footer>
+
+    <script src="js/sound.js?v=4"></script>
+    <script src="js/clock.js?v=4"></script>
+    <script src="js/quotes.js?v=4"></script>
+    <script src="js/tabs.js?v=4"></script>
+    <script src="js/alarm.js?v=4"></script>
+    <script src="js/stopwatch.js?v=4"></script>
+    <script src="js/spotify.js?v=4"></script>
+    <script src="js/stretches.js?v=4"></script>
+    <script src="js/pomodoro.js?v=4"></script>
 </body>
 </html>
