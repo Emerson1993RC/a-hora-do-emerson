@@ -32,6 +32,46 @@
 
     <div class="digital-clock" id="digital-clock"></div>
 
+    <!-- Aviso que aparece quando um alarme toca -->
+    <div class="alarm-ringing" id="alarm-ringing" hidden>
+        <div class="alarm-ringing-text">
+            ⏰ <span id="alarm-ringing-label">Alarme!</span>
+        </div>
+        <div class="alarm-ringing-actions">
+            <button type="button" id="alarm-snooze">Soneca 5 min</button>
+            <button type="button" id="alarm-stop" class="danger">Parar</button>
+        </div>
+    </div>
+
+    <section class="tools">
+        <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-tab="alarm" role="tab">⏰ Alarme</button>
+            <button type="button" class="tab" data-tab="stopwatch" role="tab">⏱️ Cronômetro</button>
+        </div>
+
+        <!-- Alarme / Lembrete -->
+        <div class="panel" id="panel-alarm">
+            <form id="alarm-form" class="alarm-form">
+                <input type="time" id="alarm-time" required aria-label="Hora do alarme">
+                <input type="text" id="alarm-label" placeholder="Lembrete (ex.: tomar remédio)" maxlength="60" aria-label="Lembrete">
+                <button type="submit">Adicionar</button>
+            </form>
+            <ul class="alarm-list" id="alarm-list"></ul>
+            <p class="hint" id="alarm-empty">Nenhum alarme. Deixe esta aba aberta para ele tocar.</p>
+        </div>
+
+        <!-- Cronômetro -->
+        <div class="panel" id="panel-stopwatch" hidden>
+            <div class="stopwatch-display" id="stopwatch-display">00:00:00.0</div>
+            <div class="stopwatch-buttons">
+                <button type="button" id="sw-start">Iniciar</button>
+                <button type="button" id="sw-lap" disabled>Volta</button>
+                <button type="button" id="sw-reset" class="danger" disabled>Zerar</button>
+            </div>
+            <ol class="lap-list" id="lap-list"></ol>
+        </div>
+    </section>
+
     <script src="script.js"></script>
 </body>
 </html>
