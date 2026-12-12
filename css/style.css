@@ -329,3 +329,15 @@ input:focus, select:focus { outline: none; border-color: var(--accent); }
     border-bottom: 1px solid var(--line);
     font-variant-numeric: tabular-nums;
 }
+
+.spotify-open {
+    display: block;
+    text-align: center;
+    background: #1db954;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 12px;
+}
+.spotify-open:hover { filter: brightness(1.08); }

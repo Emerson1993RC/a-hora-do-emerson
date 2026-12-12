@@ -1,6 +1,7 @@
 // ================= Spotify (player incorporado) =================
 (() => {
     const KEY = 'hora-do-emerson-spotify';
+    const LIKED_URL = 'https://open.spotify.com/collection/tracks';
     const frame = document.getElementById('spotify-frame');
     const form = document.getElementById('spotify-form');
     const input = document.getElementById('spotify-url');
@@ -14,7 +15,19 @@
         return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator` : null;
     }
 
-    function show(embedUrl) {
+    // "Músicas Curtidas" é particular: o Spotify não deixa colocar dentro de outro site
+    function isLikedSongs(link) {
+        return /open\.spotify\.com\/(?:intl-[a-z-]+\/)?collection\//.test(link) || /^spotify:(user:[^:]+:)?collection/.test(link);
+    }
+
+    function showControls() {
+        frame.hidden = false;
+        form.hidden = true;
+        hint.hidden = true;
+        changeBtn.hidden = false;
+    }
+
+    function showEmbed(embedUrl) {
         frame.innerHTML = '';
         const iframe = document.createElement('iframe');
         iframe.src = embedUrl;
@@ -22,15 +35,39 @@
         iframe.title = 'Spotify';
         iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
         frame.appendChild(iframe);
-        frame.hidden = false;
-        form.hidden = true;
-        hint.hidden = true;
-        changeBtn.hidden = false;
+        showControls();
+    }
+
+    function showLikedSongs() {
+        frame.innerHTML = '';
+        const link = document.createElement('a');
+        link.className = 'spotify-open';
+        link.href = LIKED_URL;
+        link.target = 'spotify';
+        link.rel = 'noopener';
+        link.textContent = '💚 Abrir Músicas Curtidas no Spotify';
+        const note = document.createElement('p');
+        note.className = 'hint';
+        note.textContent = 'O Spotify não deixa as Músicas Curtidas tocarem dentro de outro site, então elas abrem numa aba do Spotify. '
+            + 'Para tocar aqui dentro, crie uma playlist com elas e cole o link dessa playlist.';
+        frame.append(link, note);
+        showControls();
+    }
+
+    function show(saved) {
+        if (saved === 'liked') showLikedSongs();
+        else showEmbed(saved);
     }
 
     form.addEventListener('submit', event => {
         event.preventDefault();
-        const embed = toEmbed(input.value.trim());
+        const value = input.value.trim();
+        if (isLikedSongs(value)) {
+            localStorage.setItem(KEY, 'liked');
+            show('liked');
+            return;
+        }
+        const embed = toEmbed(value);
         if (!embed) {
             hint.hidden = false;
             hint.textContent = 'Link não reconhecido. Use um link de playlist, álbum ou música do Spotify.';
