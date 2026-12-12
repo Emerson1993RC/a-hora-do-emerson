@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Hora do Emerson</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -52,7 +52,11 @@
         <!-- Alarme / Lembrete -->
         <div class="panel" id="panel-alarm">
             <form id="alarm-form" class="alarm-form">
-                <input type="time" id="alarm-time" required aria-label="Hora do alarme">
+                <div class="time-picker">
+                    <select id="alarm-hour" aria-label="Hora (0 a 23)"></select>
+                    <span>:</span>
+                    <select id="alarm-minute" aria-label="Minuto"></select>
+                </div>
                 <input type="text" id="alarm-label" placeholder="Lembrete (ex.: tomar remédio)" maxlength="60" aria-label="Lembrete">
                 <button type="submit">Adicionar</button>
             </form>
@@ -72,6 +76,6 @@
         </div>
     </section>
 
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>

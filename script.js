@@ -110,7 +110,20 @@ function stopAlarmSound() {
 // ================= Alarme / Lembrete =================
 const STORAGE_KEY = 'hora-do-emerson-alarmes';
 const alarmForm = document.getElementById('alarm-form');
-const alarmTimeInput = document.getElementById('alarm-time');
+const alarmHourSelect = document.getElementById('alarm-hour');
+const alarmMinuteSelect = document.getElementById('alarm-minute');
+
+// Seletores sempre em 24 horas (00–23), sem depender da configuração do Windows
+for (let h = 0; h < 24; h++) alarmHourSelect.add(new Option(String(h).padStart(2, '0'), h));
+for (let m = 0; m < 60; m++) alarmMinuteSelect.add(new Option(String(m).padStart(2, '0'), m));
+
+function presetAlarmTime() {
+    // Já começa sugerindo o próximo minuto
+    const next = new Date(Date.now() + 60000);
+    alarmHourSelect.value = next.getHours();
+    alarmMinuteSelect.value = next.getMinutes();
+}
+presetAlarmTime();
 const alarmLabelInput = document.getElementById('alarm-label');
 const alarmList = document.getElementById('alarm-list');
 const alarmEmpty = document.getElementById('alarm-empty');
@@ -181,13 +194,14 @@ alarmForm.addEventListener('submit', event => {
     event.preventDefault();
     alarms.push({
         id: Date.now(),
-        time: alarmTimeInput.value,                 // "HH:MM"
+        time: pad(alarmHourSelect.value) + ':' + pad(alarmMinuteSelect.value), // "HH:MM" em 24h
         label: alarmLabelInput.value.trim(),
         enabled: true,
     });
     saveAlarms();
     renderAlarms();
     alarmForm.reset();
+    presetAlarmTime();
 });
 
 function ringAlarm(label) {
